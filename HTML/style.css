@@ -1,0 +1,24 @@
+p {
+    display: inline-block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    unicode-bidi: isolate;
+
+}
+p {  margin-block-start: 1em;
+    margin-block-end: 1em;
+    display: block;
+    color: #ffffff;
+    border: #f21c1c;
+    background-color: aquamarine;
+}
+p {  margin-block-start: 1em;
+    margin-block-end: 1em;
+    display: inline; 
+    color: #fffdfd;
+    border: #f21c1c;
+    background-color: rgb(61, 7, 236);
+    
+}

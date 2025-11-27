@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Harshavardhan R Shegaonkar — Terminal Portfolio</title>
+<meta name="description" content="Interactive command-line portfolio of Harshavardhan R Shegaonkar - Electronics Engineer & Backend Developer" />
+<link rel="icon" href="data:;base64,iVBORw0KGgo=">
+<style>
+  :root{
+    --bg:#041022;
+    --panel:#071227;
+    --accent:#7c5cff;
+    --accent-2:#00d4ff;
+    --muted:#8b98b3;
+    --mono:ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:
+      radial-gradient(600px 300px at 8% 10%, rgba(124,92,255,0.06), transparent 8%),
+      radial-gradient(500px 200px at 90% 90%, rgba(0,212,255,0.03), transparent 8%),
+      var(--bg);
+    color:#dfeefc;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, var(--mono);
+    -webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:28px;
+  }
+
+  /* container */
+  .container{width:980px;max-width:calc(100% - 48px);border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 18px 60px rgba(0,0,0,0.6);overflow:hidden;display:grid;grid-template-columns:380px 1fr;}
+  @media (max-width:980px){.container{grid-template-columns:1fr;max-width:100%}}
+
+  /* left panel: profile */
+  .left{
+    padding:22px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+    border-right:1px solid rgba(255,255,255,0.02);
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .avatar{
+    width:96px;height:96px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 10px 30px rgba(0,0,0,0.6);
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.02)}
+  .meta{display:flex;gap:14px;align-items:center}
+  .name{font-size:18px;font-weight:800;letter-spacing:0.4px}
+  .role{color:var(--muted);font-size:13px}
+  .small{font-size:13px;color:var(--muted)}
+  .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{background:rgba(255,255,255,0.02);padding:8px 10px;border-radius:999px;font-size:13px;color:#eaf3ff;border:1px solid rgba(255,255,255,0.02)}
+  .left .cta{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#041025;padding:10px 12px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+  .ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+  /* terminal panel */
+  .right{padding:18px;position:relative;display:flex;flex-direction:column;height:100%}
+  .term-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .term-dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.06);box-shadow:inset 0 -2px rgba(0,0,0,0.4)}
+  .term-title{font-weight:700}
+  .terminal{
+    background:linear-gradient(180deg, rgba(2,6,23,0.65), rgba(2,6,23,0.5));
+    border-radius:12px;padding:12px;color:#bfe9ff;font-family:var(--mono);font-size:14px;box-shadow:0 20px 60px rgba(2,6,23,0.6);
+    display:flex;flex-direction:column;gap:12px;min-height:460px;overflow:auto;
+  }
+
+  /* input line */
+  .input-row{display:flex;align-items:center;gap:10px}
+  .prompt{color:var(--accent);font-weight:700}
+  .cmd-input{background:transparent;border:0;outline:none;color:inherit;font-family:var(--mono);font-size:14px;flex:1}
+  .suggestions{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{background:rgba(255,255,255,0.02);padding:6px 8px;border-radius:8px;font-size:13px;border:1px solid rgba(255,255,255,0.02);cursor:pointer}
+
+  /* output */
+  .output-line{white-space:pre-wrap;line-height:1.45;color:#dff7ff}
+  .muted{color:var(--muted)}
+  .kbd{background:rgba(255,255,255,0.03);padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.02);font-family:var(--mono);}
+
+  /* project cards printed into terminal */
+  .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px}
+  .pj{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+  .pj .title{font-weight:800}
+  .pj .desc{color:var(--muted);font-size:13px;margin-top:6px}
+
+  /* footer quick commands */
+  .quick{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+  .chip-cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:8px 10px;border-radius:8px;color:#041025;cursor:pointer;font-weight:700;border:none}
+
+  /* tiny animations */
+  .flicker{animation:flick 2.2s linear infinite}
+  @keyframes flick{0%{opacity:1}50%{opacity:0.92}100%{opacity:1}}
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="Terminal portfolio of Harshavardhan Shegaonkar">
+    <div class="left">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="avatar" aria-hidden="true">
+          <!-- Replace src with your photo or keep text-image as fallback -->
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><rect width='100%' height='100%' fill='%237c5cff'/><text x='50%' y='52%' font-size='48' font-family='Verdana' fill='white' text-anchor='middle'>HRS</text></svg>" alt="Harshavardhan photo"/>
+        </div>
+        <div>
+          <div class="name" id="name">HARSHAVARDHAN R SHEGAONKAR</div>
+          <div class="role" id="role">Electronics Engineer • Backend Developer</div>
+          <div style="height:8px"></div>
+          <div class="small">📍 Mumbai • 📧 harshshegaonkar96@gmail.com • ☎ +91-8080731472</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="small" style="margin-bottom:8px;font-weight:700">Core Skills</div>
+        <div class="skills" id="skill-list">
+          <div class="chip">Node.js</div>
+          <div class="chip">Express.js</div>
+          <div class="chip">REST APIs</div>
+          <div class="chip">IoT</div>
+          <div class="chip">Azure</div>
+          <div class="chip">Git</div>
+          <div class="chip">Postman</div>
+          <div class="chip">Python</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="small" style="margin-bottom:8px;font-weight:700">Summary</div>
+        <div class="muted" style="font-size:13px">Electronics Engineer with hands-on experience in backend development using Node.js, Express.js and REST APIs. Skilled in IoT-based projects and familiar with tools like Git, Postman, and Azure.</div>
+      </div>
+
+      <div class="left-cta" style="margin-top:auto">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="resumeBtn">Download Resume</button>
+          <button class="ghost" id="contactBtn">Contact</button>
+        </div>
+        <div style="height:10px"></div>
+        <div class="small muted">Tip: Type <span class="kbd">help</span> in the terminal or click quick commands.</div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="term-header">
+        <div class="term-dot"></div><div class="term-dot"></div><div class="term-dot"></div>
+        <div class="term-title muted">harsh@portfolio:~</div>
+      </div>
+
+      <div class="terminal" id="terminal" tabindex="0" role="region" aria-live="polite">
+        <!-- outputs will be appended here -->
+        <div class="output-line muted">Welcome — type <span class="kbd">help</span> and press Enter to explore.</div>
+
+        <div id="output-area"></div>
+
+        <div class="input-row" aria-label="command input">
+          <div class="prompt">></div>
+          <input id="cmd" class="cmd-input" aria-label="command" autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div style="height:6px"></div>
+        <div class="suggestions" id="suggestions">
+          <div class="pill" data-cmd="about">about</div>
+          <div class="pill" data-cmd="experience">experience</div>
+          <div class="pill" data-cmd="projects">projects</div>
+          <div class="pill" data-cmd="skills">skills</div>
+          <div class="pill" data-cmd="resume">resume</div>
+          <div class="pill" data-cmd="contact">contact</div>
+        </div>
+
+        <div class="quick" style="margin-top:10px;">
+          <button class="chip-cta" data-cmd="about">ABOUT</button>
+          <button class="chip-cta" data-cmd="projects">PROJECTS</button>
+          <button class="chip-cta" data-cmd="experience">EXPERIENCE</button>
+          <button class="chip-cta" data-cmd="resume">RESUME</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script>
+/* -----------------------------
+   Data (pulled from your resume)
+   ----------------------------- */
+const PROFILE = {
+  name: 'HARSHAVARDHAN R SHEGAONKAR',
+  role: 'Electronics Engineer • Backend Developer',
+  email: 'harshshegaonkar96@gmail.com',
+  phone: '+91-8080731472',
+  location: 'Mumbai',
+  summary: `Electronics Engineer with hands-on experience in backend development using Node.js, Express.js, and REST APIs. Skilled in IoT-based projects and proficient in tools like Git, Postman, and Azure.`,
+  experience: [
+    {
+      title: 'Trainee Engineer — Online Internship',
+      period: '03/2024 - Present (Remote)',
+      desc: [
+        'Learning and implementing Node.js and Express.js for backend development.',
+        'Working on JSON data handling and beginner-level Python scripts.',
+        'Gaining hands-on practice with Git, Postman, and collaborative workflows.'
+      ]
+    }
+  ],
+  education: [
+    {
+      title: 'Vidyalankar Institute of Technology — B.E. in Electronics Engineering',
+      period: '08/2021 - 02/2025'
+    }
+  ],
+  projects: [
+    {
+      title: "Soldiers Health Monitoring System",
+      period: '09/2023 - 12/2023',
+      desc: [
+        'IoT-based system to monitor soldiers’ vital health parameters remotely.',
+        'Designed and developed sensors and integrated wireless transmission for real-time monitoring.',
+        'Focused on portability, low power usage, and accuracy in extreme conditions.'
+      ],
+      tags: ['IoT','Embedded','Python']
+    },
+    {
+      title: 'IoT-based Academic Project',
+      period: '',
+      desc: ['Successfully completed IoT-based academic project integrating sensors and cloud.'],
+      tags: ['IoT','Azure']
+    }
+  ],
+  skills: ['Node.js','Express.js','REST APIs','IoT','Azure','Git','Postman','Python','SQL','HTML/CSS','JavaScript'],
+  achievements: ['Microsoft Azure Certification','IoT-based Academic Project'],
+  languages: ['Marathi (Native)','English (Proficient)','Hindi (Proficient)'],
+  interests: ['Reading Tech Blogs','Exploring New Tools','Chess','Travelling','Poetry']
+};
+
+/* -----------------------------
+   Terminal logic & UI helpers
+   ----------------------------- */
+const terminal = document.getElementById('terminal');
+const cmdInput = document.getElementById('cmd');
+const outputArea = document.getElementById('output-area');
+const suggestions = document.getElementById('suggestions');
+const resumeBtn = document.getElementById('resumeBtn');
+const contactBtn = document.getElementById('contactBtn');
+
+function printLine(text = '', opts = {}) {
+  // opts: {muted:true, raw:true, html:true}
+  const div = document.createElement('div');
+  div.className = 'output-line' + (opts.muted ? ' muted' : '');
+  if (opts.html) div.innerHTML = text;
+  else div.textContent = text;
+  outputArea.appendChild(div);
+  terminal.scrollTop = terminal.scrollHeight;
+  return div;
+}
+
+function clearOutput() {
+  outputArea.innerHTML = '';
+}
+
+/* Typing animation for output (simple) */
+function typeOutput(lines, speed = 18, callback) {
+  // lines: array of strings or nodes; we'll append one line at a time with type effect
+  let i = 0;
+  function next() {
+    if (i >= lines.length) { if (callback) callback(); return; }
+    const line = lines[i++];
+    const node = document.createElement('div');
+    node.className = 'output-line';
+    outputArea.appendChild(node);
+    terminal.scrollTop = terminal.scrollHeight;
+    // type each char
+    let j = 0;
+    const s = typeof line === 'string' ? line : (line.textContent || '');
+    function step() {
+      node.textContent = s.slice(0, j++);
+      terminal.scrollTop = terminal.scrollHeight;
+      if (j <= s.length) setTimeout(step, speed);
+      else { setTimeout(next, 40); }
+    }
+    step();
+  }
+  next();
+}
+
+/* Pretty print list (bullets) */
+function printList(title, arr) {
+  printLine(title, {muted:true});
+  arr.forEach(item => {
+    if (typeof item === 'string') printLine(' • ' + item);
+    else if (item.title) {
+      printLine(' - ' + item.title + (item.period ? '  ('+item.period+')' : ''), {muted:true});
+      if (item.desc) {
+        (item.desc||[]).forEach(d => printLine('    • ' + d));
+      }
+    }
+  });
+}
+
+/* -----------------------------
+   Commands
+   ----------------------------- */
+const COMMANDS = {
+  help: {
+    desc: 'Show available commands',
+    fn: () => {
+      printLine('Available commands:', {muted:true});
+      printLine('help  • about  • experience  • education  • skills  • projects  • achievements  • languages  • interests  • resume  • contact  • clear');
+    }
+  },
+
+  about: {
+    desc: 'Short bio',
+    fn: () => {
+      typeOutput([PROFILE.summary], 16);
+    }
+  },
+
+  experience: {
+    desc: 'List experience',
+    fn: () => {
+      printList('Experience', PROFILE.experience);
+    }
+  },
+
+  education: {
+    desc: 'Education',
+    fn: () => {
+      printList('Education', PROFILE.education);
+    }
+  },
+
+  skills: {
+    desc: 'List core skills',
+    fn: () => {
+      printList('Skills', PROFILE.skills);
+    }
+  },
+
+  projects: {
+    desc: 'Show projects (click a card to expand)',
+    fn: () => {
+      printLine('Projects:', {muted:true});
+      const grid = document.createElement('div'); grid.className = 'project-grid';
+      PROFILE.projects.forEach((p, idx) => {
+        const card = document.createElement('div'); card.className = 'pj';
+        card.innerHTML = `<div class="title">${p.title}</div><div class="muted" style="font-size:12px">${p.period}</div><div class="desc">${(p.desc[0]||'')}</div>`;
+        card.addEventListener('click', ()=> {
+          // expand details
+          printLine('—'.repeat(32), {muted:true});
+          printLine(p.title, {html:true});
+          (p.desc||[]).forEach(d => printLine(' • ' + d));
+          if (p.tags) printLine('Tags: ' + p.tags.join(', '), {muted:true});
+        });
+        grid.appendChild(card);
+      });
+      outputArea.appendChild(grid);
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+  },
+
+  achievements: {
+    desc: 'Key achievements',
+    fn: () => {
+      printList('Key Achievements', PROFILE.achievements);
+    }
+  },
+
+  languages: {
+    desc: 'Languages',
+    fn: () => {
+      printList('Languages', PROFILE.languages);
+    }
+  },
+
+  interests: {
+    desc: 'Interests',
+    fn: () => {
+      printList('Interests', PROFILE.interests);
+    }
+  },
+
+  resume: {
+    desc: 'Download a simple resume file',
+    fn: () => {
+      generateResumeFile();
+    }
+  },
+
+  contact: {
+    desc: 'Contact information',
+    fn: () => {
+      printLine('Contact:', {muted:true});
+      printLine('Email: ' + PROFILE.email);
+      printLine('Phone: ' + PROFILE.phone);
+      printLine('Location: ' + PROFILE.location);
+      printLine('');
+      printLine('To send a message, click the left panel "Contact" button or type mailto and press Enter.');
+      // clickable mailto line
+      const mail = document.createElement('div');
+      mail.className = 'output-line';
+      mail.innerHTML = `<a href="mailto:${PROFILE.email}" style="color:var(--accent);font-weight:700">${PROFILE.email}</a>`;
+      outputArea.appendChild(mail);
+    }
+  },
+
+  clear: {
+    desc: 'Clear terminal output',
+    fn: () => clearOutput()
+  }
+};
+
+/* -----------------------------
+   Command handler
+   ----------------------------- */
+function runCommand(raw) {
+  if (!raw) return;
+  const s = raw.trim();
+  if (!s) return;
+  printLine('> ' + s, {muted:true}); // echo command
+  const parts = s.split(/\s+/);
+  const cmd = parts[0].toLowerCase();
+  const rest = parts.slice(1);
+
+  if (COMMANDS[cmd]) {
+    try { COMMANDS[cmd].fn(rest); }
+    catch (err) { printLine('Error running command: ' + err.message); }
+  } else if (cmd === 'mailto' || cmd === 'email') {
+    // quick mailto command: email <you@domain> (optional)
+    window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent('Contact from portfolio')}`;
+  } else {
+    printLine(`Command not found: ${cmd}`, {muted:true});
+    printLine(`Type 'help' to see available commands.`, {muted:true});
+  }
+}
+
+/* -----------------------------
+   Input & UI wiring
+   ----------------------------- */
+cmdInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    const v = cmdInput.value;
+    cmdInput.value = '';
+    runCommand(v);
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    // can be extended to history
+  }
+});
+
+// suggestions clickable
+document.querySelectorAll('.pill, .chip-cta').forEach(btn=>{
+  btn.addEventListener('click', (ev)=>{
+    const c = ev.currentTarget.dataset.cmd;
+    if (c) { runCommand(c); }
+  });
+});
+
+// left contact & resume buttons
+resumeBtn.addEventListener('click', generateResumeFile);
+contactBtn.addEventListener('click', ()=> runCommand('contact'));
+
+/* -----------------------------
+   Utility: generate a lightweight resume file (text)
+   You should replace with actual hosted PDF in production
+   ----------------------------- */
+function generateResumeFile() {
+  const lines = [];
+  lines.push(PROFILE.name);
+  lines.push(PROFILE.role);
+  lines.push('');
+  lines.push('Contact: ' + PROFILE.email + '  •  ' + PROFILE.phone);
+  lines.push('');
+  lines.push('Summary:');
+  lines.push(PROFILE.summary);
+  lines.push('');
+  lines.push('Experience:');
+  PROFILE.experience.forEach(x => { lines.push(`- ${x.title} (${x.period})`); (x.desc||[]).forEach(d=>lines.push('   * '+d)); });
+  lines.push('');
+  lines.push('Projects:');
+  PROFILE.projects.forEach(p=>{ lines.push('- ' + p.title); (p.desc||[]).forEach(d=>lines.push('   * '+d));});
+  lines.push('');
+  lines.push('Skills: ' + PROFILE.skills.join(', '));
+  const blob = new Blob([lines.join('\\n')], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = PROFILE.name.replace(/\\s+/g,'_') + '_resume.txt';
+  document.body.appendChild(a); a.click();
+  a.remove(); URL.revokeObjectURL(url);
+  // small animation feedback
+  gsap.fromTo(resumeBtn, {scale:1.03}, {scale:1, duration:0.6, ease:'elastic.out(1,0.6)'});
+}
+
+/* -----------------------------
+   Start: focus input and animate intro
+   ----------------------------- */
+window.addEventListener('load', () => {
+  cmdInput.focus();
+  // animated welcome lines
+  typeOutput([
+    `Welcome — I'm ${PROFILE.name}.`,
+    `Type 'help' for commands — or click the quick actions below.`,
+    `Try: about  |  projects  |  experience  |  skills`
+  ], 18, ()=>{ /* done */ });
+
+  // subtle pulse to avatar
+  gsap.to('.avatar', {scale:1.01, yoyo:true, repeat:-1, duration:2.8, ease:'sine.inOut'});
+});
+
+// make terminal container focusable for keyboard access
+terminal.addEventListener('click', ()=> cmdInput.focus());
+document.addEventListener('keydown', (e)=> {
+  if (e.key === 'k' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); cmdInput.focus(); }
+});
+
+</script>
+</body>
+</html>
